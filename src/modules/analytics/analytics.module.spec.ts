@@ -1,26 +1,17 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { PrismaService } from '../../common/prisma/prisma.service';
+import { Test } from '@nestjs/testing';
 import { AnalyticsModule } from './analytics.module';
 import { AnalyticsService } from './analytics.service';
+import { PrismaService } from '../../common/prisma/prisma.service';
 
 describe('AnalyticsModule', () => {
-  let module: TestingModule;
-
-  beforeAll(async () => {
-    module = await Test.createTestingModule({
+  it('compiles and resolves AnalyticsService', async () => {
+    const moduleRef = await Test.createTestingModule({
       imports: [AnalyticsModule],
     })
       .overrideProvider(PrismaService)
       .useValue({})
       .compile();
-  });
 
-  afterAll(async () => {
-    await module.close();
-  });
-
-  it('should compile and resolve AnalyticsService', () => {
-    const service = module.get<AnalyticsService>(AnalyticsService);
-    expect(service).toBeDefined();
+    expect(moduleRef.get(AnalyticsService)).toBeDefined();
   });
 });
